@@ -73,6 +73,7 @@ See the existing [real vs simulated behaviour](docs/REAL_VS_SIMULATED.md) and [e
 
 ```powershell
 npm run build
+npm run check
 ```
 
-The command runs the TypeScript project build and Vite production build for the frontend.
+`npm run build` runs the TypeScript project build and Vite production build. `npm run check` also verifies the 500 product records, 500 distinct image URLs, 24 categories and the shared palette rule.
