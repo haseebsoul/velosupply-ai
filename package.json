@@ -1,15 +1,20 @@
 {
   "name": "velosupply-ai",
-  "version": "15.0.0",
+  "version": "22.0.0-prototype",
   "private": true,
-  "description": "VeloSupply AI Pakistan Edition",
+  "description": "VeloSupply AI — stateless Pakistan pilot prototype",
   "scripts": {
-    "setup": "npm install --prefix backend --no-audit --no-fund && npm install --prefix frontend --no-audit --no-fund",
-    "dev": "node scripts/dev.js",
+    "setup": "npm install --prefix frontend --no-audit --no-fund",
+    "setup:prototype": "npm install --prefix frontend --no-audit --no-fund",
+    "setup:integrated": "npm install --prefix backend --no-audit --no-fund && npm install --prefix frontend --no-audit --no-fund",
+    "dev": "npm run dev --prefix frontend",
+    "dev:prototype": "npm run dev --prefix frontend",
+    "dev:integrated": "node scripts/dev.js",
     "seed": "npm run seed --prefix backend",
     "test": "npm test --prefix backend",
     "build": "npm run build --prefix frontend",
-    "check": "npm test --prefix backend && node scripts/check-hex.mjs && npm run build --prefix frontend",
+    "check": "npm run build --prefix frontend",
+    "check:integrated": "npm test --prefix backend && node scripts/check-hex.mjs && npm run build --prefix frontend",
     "migrate:state": "npm run migrate:state --prefix backend"
   }
 }
