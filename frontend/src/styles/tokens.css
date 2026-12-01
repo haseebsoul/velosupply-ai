@@ -27,4 +27,15 @@
   --prototype-warning-text: #A34711;
   --prototype-warning-bg: #FBEBDD;
   --prototype-critical-bg: #FCE8E6;
+  --prototype-panel-bg: #F1EEE7;
+  --prototype-orange-light: #F29A6D;
+  --prototype-orange-bright: #F5A27A;
+  --prototype-workspace-bg: #F3F4F6;
+  --prototype-status-neutral-bg: #EEF0F3;
+  --prototype-status-neutral-ink: #566273;
+  --prototype-status-dot: #7A8799;
+  --prototype-positive-bg: #E6F2EA;
+  --prototype-positive-ink: #276044;
+  --prototype-critical-ink: #9E3129;
+  --prototype-muted-card: #F2F1ED;
 }
