@@ -23,9 +23,8 @@ jobs:
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci --no-audit --no-fund
-      - name: TypeScript and Vite production build
-        working-directory: frontend
-        run: npm run build
+      - name: Prototype catalogue, palette and frontend build checks
+        run: npm run check
       - name: Package runnable project
         run: git archive --format=zip --prefix=velosupply-ai-prototype/ HEAD > velosupply-ai-prototype.zip
       - name: Upload prototype ZIP
