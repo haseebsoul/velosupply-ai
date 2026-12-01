@@ -1,0 +1,33 @@
+name: VeloSupply stateless prototype
+on:
+  push:
+    branches:
+      - prototype/stateless-500-product-catalog
+  workflow_dispatch:
+
+jobs:
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout prototype branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: TypeScript and Vite production build
+        working-directory: frontend
+        run: npm run build
+      - name: Package runnable project
+        run: git archive --format=zip --prefix=velosupply-ai-prototype/ HEAD > velosupply-ai-prototype.zip
+      - name: Upload prototype ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: velosupply-ai-prototype
+          path: velosupply-ai-prototype.zip
+          retention-days: 14
