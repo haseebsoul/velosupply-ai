@@ -7,7 +7,7 @@ import {
   ShoppingBag, SlidersHorizontal, Truck, Users, Warehouse, X, Zap
 } from 'lucide-react'
 import { z } from 'zod'
-import { prototypeCategories, prototypeProducts } from './prototypeCatalog'
+import { prototypeCategories, prototypeProducts } from './prototype/prototypeCatalog'
 import type { PrototypeProduct } from './prototypeCatalog'
 import './prototype.css'
 
@@ -159,6 +159,16 @@ function ProductCard({ product, onAdd, onOpen }: { product: PrototypeProduct; on
 
 function Metric({ label, value, note, trend, icon: Icon }: { label: string; value: string; note: string; trend?: string; icon: typeof Package }) {
   return <article className="vp-metric"><span className="vp-metric-icon"><Icon size={18} /></span><span className="vp-metric-label">{label}</span><strong>{value}</strong><small>{trend && <b>{trend}</b>} {note}</small></article>
+}
+
+function OrderRow({ order }: { order: DemoOrder }) {
+  const tone = order.status.startsWith('Delivered') ? 'good' : order.status.startsWith('Placed') ? 'warn' : 'neutral'
+  return <div className="vp-order-row">
+    <span><strong>{order.id}</strong><small>{order.placed}</small></span>
+    <span><strong>{order.customer}</strong><small>{order.items} line items</small></span>
+    <span><strong>{order.city}</strong><small>{order.hub}</small></span>
+    <Status tone={tone}>{order.status}</Status>
+  </div>
 }
 
 export function PrototypeApp() {
@@ -429,7 +439,7 @@ export function PrototypeApp() {
   const renderAlerts = () => <div className="vp-work-content">
     <div className="vp-page-heading"><div><span className="vp-eyebrow">REPLENISHMENT VIEW</span><h1>Stock alerts</h1><p>Inventory warnings are calculated from demo fixture quantities only.</p></div><button className="vp-button vp-button-primary" onClick={createDraftPo}><Plus size={15} /> Draft purchase order</button></div>
     <div className="vp-metric-grid"><Metric label="Critical sample SKUs" value="8" note="synthetic threshold" icon={Zap} /><Metric label="Watchlist SKUs" value="19" note="synthetic threshold" icon={Bell} /><Metric label="Draft purchase orders" value={String(poCount)} note="not submitted" icon={ClipboardList} /><Metric label="Supplier feeds" value="0" note="not connected" icon={Users} /></div>
-    <div className="vp-alert-list">{prototypeProducts.filter((product) => product.stock < 45).slice(0,14).map((product,index) => <article className="vp-alert-card" key={product.id}><span className={'vp-alert-mark ' + (product.stock < 12 ? 'critical' : '')}>{product.stock < 12 ? '!' : '·'}</span><div><strong>{product.name}</strong><p>{product.sku} · {titleCase(product.category)} · {product.hub}</p></div><div><strong>{product.stock} units</strong><small>{product.stock < 12 ? 'Critical sample level' : 'Replenishment watch'}</small></div><button className="vp-button vp-button-outline" onClick={createDraftPo}>Draft PO</button></article>)}</div>
+    <div className="vp-alert-list">{prototypeProducts.filter((product) => product.stock < 45).slice(0,14).map((product) => <article className="vp-alert-card" key={product.id}><span className={'vp-alert-mark ' + (product.stock < 12 ? 'critical' : '')}>{product.stock < 12 ? '!' : '·'}</span><div><strong>{product.name}</strong><p>{product.sku} · {titleCase(product.category)} · {product.hub}</p></div><div><strong>{product.stock} units</strong><small>{product.stock < 12 ? 'Critical sample level' : 'Replenishment watch'}</small></div><button className="vp-button vp-button-outline" onClick={createDraftPo}>Draft PO</button></article>)}</div>
     <p className="vp-data-note">Supplier names and availability are fictional. No purchase order is sent to a supplier.</p>
   </div>
 
@@ -450,7 +460,7 @@ export function PrototypeApp() {
   const renderTeam = () => <div className="vp-work-content">
     <div className="vp-page-heading"><div><span className="vp-eyebrow">ADMINISTRATION · LOCAL SESSION</span><h1>Team & access</h1><p>26 fictional demo accounts across the workspace roles.</p></div><button className="vp-button vp-button-primary" onClick={() => setNotice('Demo invitation generated: DEMO-TEAM-' + String(1000 + demoTeam.length) + '. This code has no security value.')}>Generate demo invite <Plus size={15} /></button></div>
     <div className="vp-metric-grid"><Metric label="Sample accounts" value="26" note="fictional identities" icon={Users} /><Metric label="Administrators" value="1" note="sample role assignment" icon={ShieldCheck} /><Metric label="Operations" value="5" note="sample role assignment" icon={Boxes} /><Metric label="Deliverers" value="1" note="sample role assignment" icon={Truck} /></div>
-    <section className="vp-panel"><div className="vp-panel-head"><div><h3>Workspace members</h3><p>Names and email addresses are synthetic</p></div><Status tone="warn">No identity provider</Status></div><div className="vp-table-wrap"><table className="vp-table"><thead><tr><th>Member</th><th>Role</th><th>Access state</th><th>Demo control</th></tr></thead><tbody>{demoTeam.map((member,index)=><tr key={member.email}><td><strong>{member.name}</strong><small>{member.email}</small></td><td>{roleNames[member.role]}</td><td><Status tone={member.state.startsWith('Active')?'good':'warn'}>{member.state}</Status></td><td><button className="vp-mini-action" onClick={() => setNotice(member.name + ' profile opened in demo mode.')}>View profile</button></td></tr>)}</tbody></table></div></section>
+    <section className="vp-panel"><div className="vp-panel-head"><div><h3>Workspace members</h3><p>Names and email addresses are synthetic</p></div><Status tone="warn">No identity provider</Status></div><div className="vp-table-wrap"><table className="vp-table"><thead><tr><th>Member</th><th>Role</th><th>Access state</th><th>Demo control</th></tr></thead><tbody>{demoTeam.map((member)=><tr key={member.email}><td><strong>{member.name}</strong><small>{member.email}</small></td><td>{roleNames[member.role]}</td><td><Status tone={member.state.startsWith('Active')?'good':'warn'}>{member.state}</Status></td><td><button className="vp-mini-action" onClick={() => setNotice(member.name + ' profile opened in demo mode.')}>View profile</button></td></tr>)}</tbody></table></div></section>
     <p className="vp-data-note">Invitation generation is a UI demonstration only. No hashes, tokens, users or roles are stored by a backend.</p>
   </div>
 
