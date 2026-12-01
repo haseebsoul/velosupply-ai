@@ -13,4 +13,18 @@
   --line: rgba(20, 48, 94, 0.14);
   --danger: #B3382C;
   --shadow-card: 0 1px 2px rgba(20, 48, 94, 0.06), 0 8px 24px -8px rgba(20, 48, 94, 0.14);
+  /* Prototype-only shades, centralized for the shared palette guard. */
+  --prototype-green: #26734D;
+  --prototype-amber: #D97706;
+  --prototype-orange-hover: #A93608;
+  --prototype-near-white: #FCFBF9;
+  --prototype-warm-stone: #E8E4DC;
+  --prototype-surface: #F3F1EC;
+  --prototype-warm-panel: #F2EEE6;
+  --prototype-map: #F0EEE8;
+  --prototype-track: #E9EDF1;
+  --prototype-row-line: #EEF0F2;
+  --prototype-warning-text: #A34711;
+  --prototype-warning-bg: #FBEBDD;
+  --prototype-critical-bg: #FCE8E6;
 }
