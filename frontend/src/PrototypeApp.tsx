@@ -8,8 +8,8 @@ import {
 } from 'lucide-react'
 import { z } from 'zod'
 import { prototypeCategories, prototypeProducts } from './prototype/prototypeCatalog'
-import type { PrototypeProduct } from './prototypeCatalog'
-import './prototype.css'
+import type { PrototypeProduct } from './prototype/prototypeCatalog'
+import './prototype/prototype.css'
 
 type DemoRole = 'buyer' | 'operator' | 'admin' | 'deliverer'
 type Screen = 'home' | 'store' | 'login' | 'register' | 'workspace'
