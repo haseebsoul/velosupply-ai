@@ -4,14 +4,11 @@
 
 - Generated static listings: **500**
 - Product categories: **24**
-- Unique product image URLs: **500**
-- Image host: `cdn.dummyjson.com`
-- Image delivery: remote CDN; internet connection required
-- Local image files: the 16 replaceable landing-page JPEG slots already present under `frontend/public/images/landing/`
+- Curated category photo slots: **24** (one per category)
+- Image paths: local files under `frontend/public/images/products/`
+- Product photos: Adobe Stock assets; files are added after the exact assets are licensed and downloaded
 
-The sample listing titles, descriptions, categories, brands and image references are based on the MIT-licensed DummyJSON sample catalogue. The 500 listings are produced by expanding sample product names into catalogue variants and assigning distinct image URLs from the dataset's product galleries and thumbnails.
-
-All prototype-specific values are generated and must be treated as fake: PKR prices, availability/stock, suppliers, hub assignments, customer names and emails, orders, ratings in the expanded fixture, fulfilment states, metrics, stock alerts, audit activity and reports.
+Product names and descriptions are derived from the MIT-licensed DummyJSON sample catalogue. Each catalogue category has a separate local image path. Until Adobe Stock files are licensed and added, the app shows a calm category fallback instead of a broken icon or unrelated battery placeholder.
 
 ## Data behaviour
 

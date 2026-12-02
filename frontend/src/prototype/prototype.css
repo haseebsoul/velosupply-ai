@@ -484,7 +484,7 @@
 .vp-sidebar.is-collapsed .vp-session-card { justify-content: center; padding: 11px 5px; }
 .vp-mobile-nav-toggle { display: none; }
 
-.vp-product-photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(145deg,#f7f6f2,#eeece6); color: var(--vp-muted); }
+.vp-product-photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(145deg,var(--prototype-near-white),var(--prototype-warm-stone)); color: var(--vp-muted); }
 .vp-product-photo-fallback span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.82); color: var(--vp-orange); }
 .vp-product-photo-fallback small { font: 9px 'IBM Plex Mono',monospace; letter-spacing: .08em; text-transform: uppercase; }
 .vp-product-image-photo { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
