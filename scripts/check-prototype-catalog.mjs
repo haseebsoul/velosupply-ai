@@ -28,4 +28,4 @@ for (const p of products) {
   assert.equal(p.imageUrl, `/images/products/${p.category}.jpg`, 'Image path must match product category');
   assert.deepEqual(p.gallery, [p.imageUrl], 'Gallery must use the category-specific local image');
 }
-process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 local photo slots.\\n');
+process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 local photo slots.\n');

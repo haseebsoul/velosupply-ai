@@ -527,3 +527,5 @@
   .vp-work-content { padding-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .vp-sidebar { transition: none; } }
+
+.vp-product-photo-fallback.vp-product-image-photo { display: flex; }
