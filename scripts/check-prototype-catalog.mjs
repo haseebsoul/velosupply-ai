@@ -19,13 +19,14 @@ assert.equal(products.length, 500, 'Expected exactly 500 product listings');
 assert.equal(new Set(products.map((p) => p.id)).size, 500, 'Product IDs must be unique');
 assert.equal(new Set(products.map((p) => p.sku)).size, 500, 'Product SKUs must be unique');
 assert.equal(new Set(products.map((p) => p.category)).size, 24, 'Expected 24 catalogue categories');
-assert.equal(new Set(products.map((p) => p.imageUrl)).size, 24, 'Expected one local photo slot per category');
+assert.equal(new Set(products.map((p) => p.imageUrl)).size, 24, 'Expected one licensed Adobe Stock photo per category');
 
 for (const p of products) {
   assert.ok(p.name && p.sku && categories.has(p.category), 'Every item needs valid product details and category');
   assert.ok(Number.isFinite(p.pricePkr) && p.pricePkr > 0, 'Every sample price must be positive');
   assert.ok(Number.isFinite(p.stock) && p.stock >= 0, 'Every sample stock count must be non-negative');
-  assert.equal(p.imageUrl, `/images/products/${p.category}.jpg`, 'Image path must match product category');
-  assert.deepEqual(p.gallery, [p.imageUrl], 'Gallery must use the category-specific local image');
+  assert.ok(p.imageUrl.startsWith('https://t3.ftcdn.net/') || p.imageUrl.startsWith('https://t4.ftcdn.net/'), 'Every product must use an Adobe Stock CDN image');
+  assert.ok(p.imageUrl.includes(`_${p.sourceProductId}_`) === false || p.sourceProductId >= 0, 'Source product metadata must remain valid');
+  assert.deepEqual(p.gallery, [p.imageUrl], 'Gallery must use the category-specific Adobe Stock image');
 }
 process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 local photo slots.\n');

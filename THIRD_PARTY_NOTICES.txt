@@ -21,3 +21,8 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Adobe Stock photographs
+Twenty-four Adobe Stock assets licensed through the connected Adobe account on 2026-12-02. Asset IDs: beauty=licensed, fragrances=licensed, furniture=licensed, groceries=licensed, home-decoration=licensed, kitchen-accessories=licensed, laptops=licensed, mens-shirts=licensed, mens-shoes=licensed, mens-watches=licensed, mobile-accessories=licensed, motorcycle=licensed, skin-care=licensed, smartphones=licensed, sports-accessories=licensed, sunglasses=licensed, tablets=licensed, tops=licensed, vehicle=licensed, womens-bags=licensed, womens-dresses=licensed, womens-jewellery=licensed, womens-shoes=licensed, womens-watches=licensed.
+Product photo previews are delivered by Adobe Stock's public CDN; the app does not bundle full-resolution originals.

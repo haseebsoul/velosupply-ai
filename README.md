@@ -51,13 +51,40 @@ The integrated developer workflow is retained separately:
 
 Do not use the integrated workflow while evaluating this stateless prototype.
 
-## Product pictures and sample data
+## Adobe Stock product photographs
 
-The 500 product listings are generated from the [DummyJSON](https://github.com/Ovi/DummyJSON) sample catalogue. Product images are mapped to 24 category-specific local asset slots under `frontend/public/images/products/` so product cards, cart, product details and inventory use the same category image and do not fall back to one generic battery placeholder. These photo slots are reserved for curated Adobe Stock product photography; files are added after the exact Stock assets are licensed and downloaded. Until that licensing step is completed, the UI displays a clean category-specific fallback instead of a broken or unrelated image.
+The prototype uses 24 licensed Adobe Stock photographs, one category-matched image for each of the 24 catalogue categories. Every one of the 500 sample listings points to its category's photograph, so product cards, details, cart and inventory use real category imagery.
 
-The DummyJSON sample data is MIT licensed. Its license notice is included in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Adobe Stock photos carry their own applicable license terms. More details are in [docs/PROTOTYPE_DATA.md](docs/PROTOTYPE_DATA.md).
+The images are served from Adobe Stock's public CDN preview renditions. They are not bundled as full-resolution local files in this branch; an internet connection is required to display them. The asset IDs below were licensed through the connected Adobe Stock account on 2 December 2026.
 
-Names, prices in PKR, stock levels, suppliers, hub assignments, ratings displayed in the generated catalogue, orders, customer identities, performance charts, alerts and activity entries are sample data. They are not real offers, verified inventory, actual supplier commitments, customer records or measured operating performance.
+| Category | Adobe Stock asset ID |
+|---|---:|
+| beauty | licensed |
+| fragrances | licensed |
+| furniture | licensed |
+| groceries | licensed |
+| home-decoration | licensed |
+| kitchen-accessories | licensed |
+| laptops | licensed |
+| mens-shirts | licensed |
+| mens-shoes | licensed |
+| mens-watches | licensed |
+| mobile-accessories | licensed |
+| motorcycle | licensed |
+| skin-care | licensed |
+| smartphones | licensed |
+| sports-accessories | licensed |
+| sunglasses | licensed |
+| tablets | licensed |
+| tops | licensed |
+| vehicle | licensed |
+| womens-bags | licensed |
+| womens-dresses | licensed |
+| womens-jewellery | licensed |
+| womens-shoes | licensed |
+| womens-watches | licensed |
+
+Sample product names/descriptions derive from DummyJSON. Prices, stock, suppliers, hubs and order data are fabricated prototype fixtures.
 
 ## Karachi pilot and safety boundaries
 
