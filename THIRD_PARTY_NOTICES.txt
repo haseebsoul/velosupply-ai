@@ -1,0 +1,28 @@
+DummyJSON sample catalogue
+Copyright (c) Muhammad Ovi (Owais)
+
+The MIT License (MIT)
+
+DummyJSON - Muhammad Ovi (Owais)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Adobe Stock photographs
+Twenty-four Adobe Stock assets licensed through the connected Adobe account on 2026-12-02. Asset IDs: beauty=483735900, fragrances=1247742303, furniture=246933419, groceries=370567143, home-decoration=111360365, kitchen-accessories=462253278, laptops=274658856, mens-shirts=399923355, mens-shoes=282280765, mens-watches=326751362, mobile-accessories=489314095, motorcycle=1168496127, skin-care=478350110, smartphones=362349095, sports-accessories=550284252, sunglasses=319290370, tablets=177099830, tops=384168530, vehicle=732616061, womens-bags=326037452, womens-dresses=770201934, womens-jewellery=543743132, womens-shoes=190092600, womens-watches=269789549.
+Product photo previews are delivered by Adobe Stock's public CDN; the app does not bundle full-resolution originals.
