@@ -53,38 +53,38 @@ Do not use the integrated workflow while evaluating this stateless prototype.
 
 ## Adobe Stock product photographs
 
-The prototype uses 24 licensed Adobe Stock photographs, one category-matched image for each of the 24 catalogue categories. Every one of the 500 sample listings points to its category's photograph, so product cards, details, cart and inventory use real category imagery.
+The prototype uses 24 Adobe Stock photographs, one category-matched image for each of the 24 catalogue categories. All 500 sample listings point to their category's image, so the storefront, product details, cart and inventory can show real category imagery.
 
 The images are served from Adobe Stock's public CDN preview renditions. They are not bundled as full-resolution local files in this branch; an internet connection is required to display them. The asset IDs below were licensed through the connected Adobe Stock account on 2 December 2026.
 
 | Category | Adobe Stock asset ID |
 |---|---:|
-| beauty | licensed |
-| fragrances | licensed |
-| furniture | licensed |
-| groceries | licensed |
-| home-decoration | licensed |
-| kitchen-accessories | licensed |
-| laptops | licensed |
-| mens-shirts | licensed |
-| mens-shoes | licensed |
-| mens-watches | licensed |
-| mobile-accessories | licensed |
-| motorcycle | licensed |
-| skin-care | licensed |
-| smartphones | licensed |
-| sports-accessories | licensed |
-| sunglasses | licensed |
-| tablets | licensed |
-| tops | licensed |
-| vehicle | licensed |
-| womens-bags | licensed |
-| womens-dresses | licensed |
-| womens-jewellery | licensed |
-| womens-shoes | licensed |
-| womens-watches | licensed |
+| beauty | 483735900 |
+| fragrances | 1247742303 |
+| furniture | 246933419 |
+| groceries | 370567143 |
+| home-decoration | 111360365 |
+| kitchen-accessories | 462253278 |
+| laptops | 274658856 |
+| mens-shirts | 399923355 |
+| mens-shoes | 282280765 |
+| mens-watches | 326751362 |
+| mobile-accessories | 489314095 |
+| motorcycle | 1168496127 |
+| skin-care | 478350110 |
+| smartphones | 362349095 |
+| sports-accessories | 550284252 |
+| sunglasses | 319290370 |
+| tablets | 177099830 |
+| tops | 384168530 |
+| vehicle | 732616061 |
+| womens-bags | 326037452 |
+| womens-dresses | 770201934 |
+| womens-jewellery | 543743132 |
+| womens-shoes | 190092600 |
+| womens-watches | 269789549 |
 
-Sample product names/descriptions derive from DummyJSON. Prices, stock, suppliers, hubs and order data are fabricated prototype fixtures.
+Product names and descriptions derive from DummyJSON. Prices, stock, suppliers, hubs and order data are fabricated prototype fixtures.
 
 ## Karachi pilot and safety boundaries
 

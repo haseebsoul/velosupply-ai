@@ -14,6 +14,7 @@ const jsonEnd = source.lastIndexOf(';');
 assert.ok(jsonEnd > jsonStart, 'Prototype product array is not terminated');
 const products = JSON.parse(source.slice(jsonStart, jsonEnd));
 
+const adobeStockPhotoIds = {"beauty":"483735900","fragrances":"1247742303","furniture":"246933419","groceries":"370567143","home-decoration":"111360365","kitchen-accessories":"462253278","laptops":"274658856","mens-shirts":"399923355","mens-shoes":"282280765","mens-watches":"326751362","mobile-accessories":"489314095","motorcycle":"1168496127","skin-care":"478350110","smartphones":"362349095","sports-accessories":"550284252","sunglasses":"319290370","tablets":"177099830","tops":"384168530","vehicle":"732616061","womens-bags":"326037452","womens-dresses":"770201934","womens-jewellery":"543743132","womens-shoes":"190092600","womens-watches":"269789549"};
 const categories = new Set(["beauty","fragrances","furniture","groceries","home-decoration","kitchen-accessories","laptops","mens-shirts","mens-shoes","mens-watches","mobile-accessories","motorcycle","skin-care","smartphones","sports-accessories","sunglasses","tablets","tops","vehicle","womens-bags","womens-dresses","womens-jewellery","womens-shoes","womens-watches"]);
 assert.equal(products.length, 500, 'Expected exactly 500 product listings');
 assert.equal(new Set(products.map((p) => p.id)).size, 500, 'Product IDs must be unique');
@@ -26,7 +27,7 @@ for (const p of products) {
   assert.ok(Number.isFinite(p.pricePkr) && p.pricePkr > 0, 'Every sample price must be positive');
   assert.ok(Number.isFinite(p.stock) && p.stock >= 0, 'Every sample stock count must be non-negative');
   assert.ok(p.imageUrl.startsWith('https://t3.ftcdn.net/') || p.imageUrl.startsWith('https://t4.ftcdn.net/'), 'Every product must use an Adobe Stock CDN image');
-  assert.ok(p.imageUrl.includes(`_${p.sourceProductId}_`) === false || p.sourceProductId >= 0, 'Source product metadata must remain valid');
+  assert.ok(p.imageUrl.includes(adobeStockPhotoIds[p.category]), 'Image URL must match the licensed Adobe Stock asset for its category');
   assert.deepEqual(p.gallery, [p.imageUrl], 'Gallery must use the category-specific Adobe Stock image');
 }
 process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 local photo slots.\n');
