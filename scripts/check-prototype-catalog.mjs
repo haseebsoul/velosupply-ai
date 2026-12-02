@@ -17,14 +17,20 @@ const products = JSON.parse(source.slice(jsonStart, jsonEnd));
 assert.equal(products.length, 500, 'Expected exactly 500 generated product listings');
 assert.equal(new Set(products.map((product) => product.id)).size, 500, 'Product IDs must be unique');
 assert.equal(new Set(products.map((product) => product.sku)).size, 500, 'Product SKUs must be unique');
-assert.equal(new Set(products.map((product) => product.imageUrl)).size, 500, 'Expected 500 distinct product image URLs');
 assert.equal(new Set(products.map((product) => product.category)).size, 24, 'Expected 24 catalogue categories');
+assert.equal(new Set(products.map((product) => product.imageUrl)).size, 16, 'Expected 16 curated category photo assets');
 
+const allowedPhotos = new Set([
+  'beauty','fragrance','home','grocery','kitchen','laptop','clothing','shoes',
+  'watch','electronics','motorcycle','sports','sunglasses','vehicle','bags','jewellery'
+]);
 for (const product of products) {
   assert.ok(product.name && product.sku && product.category, 'Every product needs a name, SKU and category');
   assert.ok(Number.isFinite(product.pricePkr) && product.pricePkr > 0, 'Every sample price must be a positive number');
   assert.ok(Number.isFinite(product.stock) && product.stock >= 0, 'Every sample stock count must be non-negative');
-  assert.ok(product.imageUrl.startsWith('https://cdn.dummyjson.com/product-images/'), 'Every image must use the documented DummyJSON image CDN');
+  const assetName = product.imageUrl.replace('/images/products/', '').replace('.jpg', '');
+  assert.ok(product.imageUrl.startsWith('/images/products/') && allowedPhotos.has(assetName), 'Every listing must use a known local category photo');
+  assert.deepEqual(product.gallery, [product.imageUrl], 'Product gallery must use the same category-matched photo');
 }
 
-process.stdout.write('Prototype catalogue check passed: 500 listings, 500 distinct image URLs, 24 categories.\n');
+process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 16 local photo slots.\n');

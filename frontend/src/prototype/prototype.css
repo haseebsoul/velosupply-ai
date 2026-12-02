@@ -450,3 +450,80 @@
 @media (prefers-reduced-motion: reduce) {
   .vp *, .vp *:before, .vp *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Editorial shell navigation refinements */
+.vp-header-store .vp-header-inner { min-height: 62px; }
+.vp-header-store .vp-brand-mark { width: 32px; height: 32px; }
+.vp-header-store .vp-main-nav { gap: 23px; }
+.vp-header-register .vp-header-inner, .vp-header-login .vp-header-inner { min-height: 68px; }
+.vp-auth-header-back { border: 0; background: transparent; color: var(--vp-muted); font-size: 12px; font-weight: 600; }
+.vp-footer-store { padding-top: 13px; padding-bottom: 18px; }
+.vp-footer-store .vp-footer-inner { min-height: 34px; }
+.vp-footer-store .vp-brand-mark { width: 28px; height: 28px; font-size: 16px; }
+.vp-footer-store .vp-footer-inner p, .vp-footer-store .vp-footer-inner > span { font-size: 9px; }
+.vp-auth-header-back:hover { color: var(--vp-orange); }
+
+/* Full-height workspace with a controllable desktop sidebar */
+.vp-workspace { min-height: 100vh; grid-template-columns: 248px minmax(0,1fr); }
+.vp-workspace.is-sidebar-collapsed { grid-template-columns: 78px minmax(0,1fr); }
+.vp-sidebar { top: 0; height: 100vh; }
+.vp-work-topbar { top: 0; min-height: 66px; gap: 15px; }
+.vp-sidebar-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px 25px; }
+.vp-sidebar-toggle { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
+.vp-sidebar-toggle:hover { background: rgba(255,255,255,.16); color: white; }
+.vp-sidebar.is-collapsed { padding-left: 10px; padding-right: 10px; }
+.vp-sidebar.is-collapsed .vp-sidebar-brand { justify-content: center; flex-wrap: wrap; padding-left: 0; padding-right: 0; }
+.vp-sidebar.is-collapsed .vp-sidebar-brand .vp-brand > span:last-child,
+.vp-sidebar.is-collapsed .vp-workspace-label,
+.vp-sidebar.is-collapsed .vp-sidebar nav button span,
+.vp-sidebar.is-collapsed .vp-session-card > div,
+.vp-sidebar.is-collapsed .vp-sidebar-back { display: none; }
+.vp-sidebar.is-collapsed .vp-sidebar nav button { justify-content: center; padding: 10px 5px; }
+.vp-sidebar.is-collapsed .vp-sidebar nav button.is-active { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.vp-sidebar.is-collapsed .vp-nav-count { position: absolute; transform: translate(12px,-10px); width: 15px; height: 15px; font-size: 8px; }
+.vp-sidebar.is-collapsed .vp-session-card { justify-content: center; padding: 11px 5px; }
+.vp-mobile-nav-toggle { display: none; }
+
+.vp-product-photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(145deg,#f7f6f2,#eeece6); color: var(--vp-muted); }
+.vp-product-photo-fallback span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.82); color: var(--vp-orange); }
+.vp-product-photo-fallback small { font: 9px 'IBM Plex Mono',monospace; letter-spacing: .08em; text-transform: uppercase; }
+.vp-product-image-photo { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.vp-category-photo { position: absolute; right: 4px; bottom: 0; width: 65%; height: 62%; object-fit: contain; mix-blend-mode: multiply; }
+.vp-table-product-photo { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 6px; object-fit: contain; background: var(--prototype-muted-card); }
+.vp-cart-image { width: 65px; height: 65px; flex: 0 0 65px; object-fit: contain; border-radius: 6px; background: var(--white); }
+.vp-modal-product-photo { width: 100%; max-height: 340px; object-fit: contain; }
+
+@media (max-width: 1080px) {
+  .vp-workspace { grid-template-columns: 214px minmax(0,1fr); }
+  .vp-workspace.is-sidebar-collapsed { grid-template-columns: 78px minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .vp-header-store .vp-header-inner { min-height: 58px; }
+  .vp-header-store .vp-brand small { display: none; }
+  .vp-sidebar { position: fixed; z-index: 52; top: 0; left: 0; bottom: 0; width: min(300px,86vw); height: 100dvh; padding: 18px 14px; transform: translateX(-105%); transition: transform .22s ease; box-shadow: 18px 0 44px rgba(9,20,38,.22); }
+  .vp-sidebar.is-mobile-open { transform: translateX(0); }
+  .vp-sidebar.is-collapsed { width: min(300px,86vw); padding: 18px 14px; }
+  .vp-sidebar.is-collapsed .vp-sidebar-brand { justify-content: space-between; flex-wrap: nowrap; padding: 7px 8px 25px; }
+  .vp-sidebar.is-collapsed .vp-sidebar-brand .vp-brand > span:last-child,
+  .vp-sidebar.is-collapsed .vp-workspace-label,
+  .vp-sidebar.is-collapsed .vp-sidebar nav button span,
+  .vp-sidebar.is-collapsed .vp-session-card > div,
+  .vp-sidebar.is-collapsed .vp-sidebar-back { display: block; }
+  .vp-sidebar.is-collapsed .vp-sidebar nav button { justify-content: flex-start; padding: 9px 12px; }
+  .vp-sidebar.is-collapsed .vp-sidebar nav button.is-active { box-shadow: inset 3px 0 var(--orange-500); }
+  .vp-sidebar.is-collapsed .vp-sidebar-bottom { display: block; }
+  .vp-sidebar nav { flex-direction: column; overflow-y: auto; gap: 4px; }
+  .vp-sidebar nav button { flex: 0 0 auto; width: 100%; min-height: 43px; padding: 9px 12px; font-size: 11px; }
+  .vp-sidebar nav button.is-active { box-shadow: inset 3px 0 var(--orange-500); }
+  .vp-sidebar-brand { display: flex; }
+  .vp-workspace-label { display: block; }
+  .vp-sidebar-bottom { display: block; margin-top: auto; }
+  .vp-mobile-nav-backdrop { position: fixed; z-index: 51; inset: 0; display: block; border: 0; background: rgba(8,18,35,.48); }
+  .vp-mobile-nav-toggle { display: grid; flex: 0 0 auto; }
+  .vp-work-topbar { top: 0; min-height: 58px; padding: 0 12px; justify-content: flex-start; }
+  .vp-work-topbar .vp-breadcrumb { flex: 1 1 auto; min-width: 0; }
+  .vp-top-actions { flex: 0 0 auto; }
+  .vp-top-actions > .vp-status { display: none; }
+  .vp-work-content { padding-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .vp-sidebar { transition: none; } }

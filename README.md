@@ -53,9 +53,9 @@ Do not use the integrated workflow while evaluating this stateless prototype.
 
 ## Product pictures and sample data
 
-The 500 product listings are generated from the [DummyJSON](https://github.com/Ovi/DummyJSON) sample catalogue. Product image URLs point to its public CDN at `cdn.dummyjson.com`; **an internet connection is required for product photos**. The 500 photos are referenced by 500 distinct URLs, not packaged as 500 local image files. The landing page's 16 current JPEG slots are lightweight local generated placeholders and remain replaceable.
+The 500 product listings are generated from the [DummyJSON](https://github.com/Ovi/DummyJSON) sample catalogue. Product images are mapped to 16 category-specific local asset slots under `frontend/public/images/products/` so product cards, cart, product details and inventory use the same category image and do not fall back to one generic battery placeholder. These photo slots are reserved for curated Adobe Stock product photography; files are added after the exact Stock assets are licensed and downloaded. Until that licensing step is completed, the UI displays a clean category-specific fallback instead of a broken or unrelated image.
 
-The DummyJSON source is MIT licensed. Its license notice is included in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). More details are in [docs/PROTOTYPE_DATA.md](docs/PROTOTYPE_DATA.md).
+The DummyJSON sample data is MIT licensed. Its license notice is included in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Adobe Stock photos carry their own applicable license terms. More details are in [docs/PROTOTYPE_DATA.md](docs/PROTOTYPE_DATA.md).
 
 Names, prices in PKR, stock levels, suppliers, hub assignments, ratings displayed in the generated catalogue, orders, customer identities, performance charts, alerts and activity entries are sample data. They are not real offers, verified inventory, actual supplier commitments, customer records or measured operating performance.
 
