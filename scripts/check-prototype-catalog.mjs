@@ -30,4 +30,4 @@ for (const p of products) {
   assert.ok(p.imageUrl.includes(adobeStockPhotoIds[p.category]), 'Image URL must match the licensed Adobe Stock asset for its category');
   assert.deepEqual(p.gallery, [p.imageUrl], 'Gallery must use the category-specific Adobe Stock image');
 }
-process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 local photo slots.\n');
+process.stdout.write('Prototype catalogue check passed: 500 listings, 24 categories, 24 licensed Adobe Stock category photos.\n');
